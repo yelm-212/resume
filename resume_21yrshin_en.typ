@@ -105,8 +105,6 @@
         #link("mailto:21yrshin@naver.com")[21yrshin\@naver.com]
         #linebreak()
         #link("https://github.com/yelm-212")[github.com/yelm-212]
-        #linebreak()
-        #link("https://yelm-212.github.io/")[yelm-212.github.io]
       ],
       [
         #pane-title("CAPABILITIES")
