@@ -257,8 +257,8 @@
 #bullet[Addressed maintainer feedback, including an update to the copyright year for 2025.]
 
 #subentry-header("Self-hosted Home Lab", "2026.11 ~ Present")
-#bullet[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
+#text(8.45pt, fill: soft)[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
 #bullet[Configured the system and services on a minimal Arch Linux installation.]
-#bullet[Set up a private network and remote access with Tailscale.]
-#bullet[Enabled OpenSSH public key authentication and disabled password authentication.]
-#bullet[Self-hosted SilverBullet and made it available within the Tailnet.]
+#bullet[Deployed native services with systemd, configured them to run as an unprivileged user, and enabled automatic restarts on failure.]
+#bullet[Set up remote administration with Tailscale SSH and a Tailnet-only HTTPS reverse proxy with Tailscale Serve.]
+#bullet[Restricted direct exposure of application ports by binding them to loopback addresses.]

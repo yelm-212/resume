@@ -255,8 +255,8 @@
 #bullet[Maintainer의 피드백을 반영하여 copyright 연도를 2025로 업데이트하는 등 추가 개선을 수행]
 
 #subentry-header("Self-hosted Home Lab ", "2026.11 ~")
-#bullet[Linux 시스템에 대한 이해 및 서비스 운영 역량을 높이기 위한 개인 인프라 구축 프로젝트]
+#text(8.45pt, fill: soft)[Linux 시스템에 대한 이해 및 서비스 운영 역량을 높이기 위한 개인 인프라 구축 프로젝트]
 #bullet[Arch Linux 최소 설치 환경 기반 시스템 및 서비스 구성]
-#bullet[Tailscale 기반 사설 네트워크 구축 및 외부 원격 접속 환경 구성]
-#bullet[OpenSSH 공개키 기반 인증 적용 및 패스워드 인증 비활성화]
-#bullet[SilverBullet 자체 호스팅 및 Tailnet 내부 서비스 제공]
+#bullet[systemd 기반 네이티브 서비스 배포, 일반 사용자 권한 실행 및 비정상 종료 시 자동 재시작 구성]
+#bullet[Tailscale SSH 기반 원격 관리 및 Tailscale Serve를 활용한 Tailnet 전용 HTTPS 리버스 프록시 구성]
+#bullet[Loopback 바인딩을 통한 애플리케이션 포트 직접 노출 제한]
