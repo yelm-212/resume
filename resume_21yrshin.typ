@@ -253,3 +253,10 @@
 #bullet[기존 코드에서 HTTP 상태 코드 403과 오류 메시지 "Access Denied"가 하드코딩되어 있는 문제를 발견]
 #bullet[이를 HttpStatus.FORBIDDEN.value() 및 HttpStatus.FORBIDDEN.getReasonPhrase()를 사용하도록 변경하여 유지보수성을 개선]
 #bullet[Maintainer의 피드백을 반영하여 copyright 연도를 2025로 업데이트하는 등 추가 개선을 수행]
+
+#subentry-header("Self-hosted Home Lab ", "2026.11 ~")
+#bullet[Linux 시스템에 대한 이해 및 서비스 운영 역량을 높이기 위한 개인 인프라 구축 프로젝트]
+#bullet[Arch Linux 최소 설치 환경 기반 시스템 및 서비스 구성]
+#bullet[Tailscale 기반 사설 네트워크 구축 및 외부 원격 접속 환경 구성]
+#bullet[OpenSSH 공개키 기반 인증 적용 및 패스워드 인증 비활성화]
+#bullet[SilverBullet 자체 호스팅 및 Tailnet 내부 서비스 제공]

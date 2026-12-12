@@ -243,7 +243,7 @@
     AWS (EC2, SQS, ECS, Lambda, VPC, CloudWatch …)
   ])
   #v(0.08em)
-  #meta("Version Control / CI/CD", [GitLab, Jenkins])
+  #meta("Version Control / CI/CD", [BitBucket, Jenkins])
 ]
 ]
 
@@ -255,3 +255,10 @@
 #bullet[Found hardcoded HTTP status code 403 and the error message "Access Denied" in the existing code.]
 #bullet[Changed the implementation to use HttpStatus.FORBIDDEN.value() and HttpStatus.FORBIDDEN.getReasonPhrase(), reducing maintenance risk.]
 #bullet[Addressed maintainer feedback, including an update to the copyright year for 2025.]
+
+#subentry-header("Self-hosted Home Lab", "2026.11 ~ Present")
+#bullet[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
+#bullet[Configured the system and services on a minimal Arch Linux installation.]
+#bullet[Set up a private network and remote access with Tailscale.]
+#bullet[Enabled OpenSSH public key authentication and disabled password authentication.]
+#bullet[Self-hosted SilverBullet and made it available within the Tailnet.]
