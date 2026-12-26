@@ -114,7 +114,7 @@
         #v(0.22em)
         #text(8.35pt, weight: "bold")[Infra]
         #linebreak()
-        MongoDB, PostgreSQL, AWS, Jenkins, Docker
+        MongoDB, PostgreSQL, AWS, Jenkins, Docker, Kubernetes
       ],
     )
   ],
@@ -144,13 +144,12 @@
 #v(0.38em)
 #project-block[
   #subentry-header("DPG / 모두의 AI실험실", "2025.12 ~ 2026.06")
-  #text(8.4pt, fill: soft)[개발지원도구와 클라우드 관리 기능을 통합 포털에서 운영하기 위해, 사용자 인증·권한·외부 도구 접근 구조를 Keycloak 중심으로 정리하고 Kubernetes 기반 운영 절차를 문서화]
+  #text(8.4pt, fill: soft)[개발지원도구와 클라우드 관리 기능을 통합 포털에서 운영하기 위해, Keycloak을 중심으로 사용자 인증·권한·외부 도구 접근 구조를 통합하고 Kubernetes 기반 운영 절차를 문서화하여 표준화된 방식으로 운영할 수 있도록 구성]
   #v(0.08em)
   #bullet[포털 회원 가입 및 로그인 이후 개발지원도구 접근 권한까지 이어질 수 있도록 Spring 애플리케이션 사용자와 Keycloak realm 사용자를 연동하는 프로비저닝 기준 정리]
   #bullet[Superset·RAGFlow를 Keycloak 기반 SSO로 연동하기 위해 OAuth/OIDC client, redirect URI, realm/client 설정 기준을 정리하고 Kubernetes 환경에 반영]
   #bullet[RAGFlow–Keycloak 연동 시 로그인 후 세션이 정상 유지되지 않는 문제를 분석하고, 인증 초기화 및 사용자 세션 처리 흐름을 조정해 SSO 로그인 동작 정상화]
   #bullet[Kubernetes 기반 개발지원도구의 설치 경로, 설정 위치, 점검 명령어, 장애 유형별 조치 절차를 문서화해 담당자 부재 시에도 기본 운영 대응이 가능하도록 정리]
-  #bullet[Vue3 기반 포털 화면의 라우팅, Pinia 상태 관리, axios interceptor, validation composable 등 프론트엔드 공통 구조를 정리해 화면 단위 기능 개발 기준 마련]
   #bullet[클라우드 자원 수집 데이터의 중복 저장 가능성을 줄이기 위해 key 기반 중복 제거 로직을 적용]
   #v(0.3em)
   #meta("기술 스택", [
@@ -171,7 +170,7 @@
   #subentry-header("SCV (Smart Collection Vehicle, 빅데이터 수집, 연계 솔루션)", "")
   #v(0.05em)
   #bullet[사용자 권한별 화면 분기 요구사항을 충족하기 위해 Spring Security + JWT 기반으로 인증 구조 재설계]
-  #bullet[가입 승인 전 사용자 / 일반 사용자 / 관리자 사용자 권한에 따라 역할과 사용 가능한 기능이 구분되어야 했고, 이 권한(Role)에 따라 접근 가능한 페이지 및 컴포넌트 구성을 서버에서 분기해 제공하도록 구현]
+  #bullet[사용자 별 서비스 접근 권한을 관리할 수 있도록 역할 기반 접근 제어(RBAC) 기능을 구현해, 가입 승인 여부 및 사용자 유형(일반 사용자/관리자)에 따라 접근 가능한 페이지 및 기능을 구분해 서버에서 제공하도록 구성]
   #bullet[서버 측에서는 사용자 인증 후 JWT를 HttpOnly 쿠키에 저장하고, Spring Security 인증 컨텍스트에 사용자 정보를 유지]
   #bullet[클라이언트에서 상태 관리(Pinia) 및 HttpOnly 쿠키 기반 인증/인가 로직 구현]
   #v(0.3em)
@@ -191,7 +190,7 @@
   #entry-header("더커머스(원셀)", "2024.06 ~ 2024.12")
   #text(9pt, weight: "semibold")[백엔드 개발자]
   #linebreak()
-  #text(8.45pt, fill: soft)[셀러가 다양한 쇼핑 플랫폼에서 상품과 주문을 관리할 수 있는 통합 관리 솔루션 운영 및 개발]
+  #text(8.45pt, fill: soft)[여러 쇼핑 플랫폼에 입점한 셀러가 각 플랫폼의 상품 및 주문 정보를 통합 관리할 수 있도록 지원하는 서비스 개발 및 운영]
 
 #v(0.38em)
 #project-block[
@@ -238,7 +237,7 @@
     #linebreak()
     MongoDB, Microservice Architecture
     #linebreak()
-    AWS (EC2, SQS, ECS, Lambda, VPC, CloudWatch …)
+    AWS (EC2, SQS, ECS, Lambda, CloudWatch)
   ])
   #v(0.08em)
   #meta("버전 관리 및 CI / CD", [BitBucket, Jenkins])
@@ -248,15 +247,13 @@
 #section-title("PROJECTS & CONTRIBUTIONS")
 
 #subentry-header("Open-source Contribution · Spring Security", "")
-#bullet[Issue: #link("https://github.com/spring-projects/spring-security/issues/16615")[Replace Hardcoded 403 with HttpStatus.FORBIDDEN.value() \#16615] (Closed)]
-#bullet[PR: #link("https://github.com/spring-projects/spring-security/pull/16616")[Refactored Http403ForbiddenEntryPoint \#16616] (Merged)]
-#bullet[기존 코드에서 HTTP 상태 코드 403과 오류 메시지 "Access Denied"가 하드코딩되어 있는 문제를 발견]
-#bullet[이를 HttpStatus.FORBIDDEN.value() 및 HttpStatus.FORBIDDEN.getReasonPhrase()를 사용하도록 변경하여 유지보수성을 개선]
-#bullet[Maintainer의 피드백을 반영하여 copyright 연도를 2025로 업데이트하는 등 추가 개선을 수행]
+#bullet[문제: Http403ForbiddenEntryPoint가 http 상태 코드 403과 오류 메시지 "Access Denied"를 하드코딩해, 다른 AuthenticationEntryPoint 인터페이스 구현체와 일관성이 맞지 않음 #link("https://github.com/spring-projects/spring-security/issues/16615")[Issue #16615]]
+#bullet[해결방안: 하드코딩된 값을 HttpStatus.FORBIDDEN.value()와 HttpStatus.FORBIDDEN.getReasonPhrase()로 대체 #link("https://github.com/spring-projects/spring-security/pull/16616")[PR #16616] (Merged)]
+#bullet[성과: Maintainer가 제안을 받아들여 Issue #16615를 PR #16616으로 대체해 종료]
 
 #subentry-header("Self-hosted Home Lab ", "2026.11 ~")
 #text(8.45pt, fill: soft)[Linux 시스템에 대한 이해 및 서비스 운영 역량을 높이기 위한 개인 인프라 구축 프로젝트]
 #bullet[Arch Linux 최소 설치 환경 기반 시스템 및 서비스 구성]
-#bullet[systemd 기반 네이티브 서비스 배포, 일반 사용자 권한 실행 및 비정상 종료 시 자동 재시작 구성]
-#bullet[Tailscale SSH 기반 원격 관리 및 Tailscale Serve를 활용한 Tailnet 전용 HTTPS 리버스 프록시 구성]
-#bullet[Loopback 바인딩을 통한 애플리케이션 포트 직접 노출 제한]
+#bullet[SilverBullet을 systemd.service 유닛으로 등록하고, non-root 실행 및 자동 시작·재시작 정책(Restart=on-failure) 적용]
+#bullet[Tailscale SSH 기반 원격 관리 환경 구축]
+#bullet[Loopback 바인딩으로 포트 직접 노출을 제한하고, Tailscale Serve를 활용한 Tailnet 전용 HTTPS 리버스 프록시 구성]

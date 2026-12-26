@@ -114,7 +114,7 @@
         #v(0.22em)
         #text(8.35pt, weight: "bold")[Infra]
         #linebreak()
-        MongoDB, PostgreSQL, AWS, Jenkins, Docker
+        MongoDB, PostgreSQL, AWS, Jenkins, Docker, Kubernetes
       ],
     )
   ],
@@ -146,13 +146,12 @@
 #v(0.38em)
 #project-block[
   #subentry-header("DPG / AI Lab for All", "2025.12 ~ 2026.06")
-  #text(8.4pt, fill: soft)[Aligned user authentication, authorization, and external tool access around Keycloak so the portal could operate developer tools and cloud management features in one place. Documented Kubernetes operations for handoff and incident response.]
+  #text(8.4pt, fill: soft)[Unified user authentication, authorization, and external tool access around Keycloak to operate developer tools and cloud management features through a single portal. Documented Kubernetes procedures to standardize operations.]
   #v(0.08em)
   #bullet[Defined provisioning rules that connect Spring application users with Keycloak realm users, so portal signup and login can carry through to developer tool access.]
   #bullet[Configured OAuth/OIDC clients, redirect URIs, and realm/client settings for Keycloak SSO with Superset and RAGFlow, then applied the setup in Kubernetes.]
   #bullet[Debugged a RAGFlow-Keycloak session issue after login and adjusted authentication initialization and user session handling to restore SSO login.]
   #bullet[Documented install paths, configuration files, health-check commands, and incident handling steps for Kubernetes-based developer tools.]
-  #bullet[Organized shared Vue3 frontend patterns, including routing, Pinia state, axios interceptors, and validation composables.]
   #bullet[Applied key-based deduplication to reduce duplicate writes in collected cloud resource data.]
   #v(0.3em)
   #meta("Skills", [
@@ -173,7 +172,7 @@
   #subentry-header("SCV (Smart Collection Vehicle, Big Data Collection and Integration Solution)", "")
   #v(0.05em)
   #bullet[Redesigned authentication around Spring Security and JWT to support role-based screen branching.]
-  #bullet[Implemented server-side branching for available pages and components by role: pending approval, standard user, and admin.]
+  #bullet[Implemented role-based access control (RBAC) to manage service access, with the server providing pages and features according to signup approval status and user type (standard user or admin).]
   #bullet[Stored JWTs in HttpOnly cookies after login and kept authenticated user data in the Spring Security context.]
   #bullet[Implemented client-side authentication and authorization flow with Pinia state and HttpOnly cookie-based sessions.]
   #v(0.3em)
@@ -193,7 +192,7 @@
   #entry-header("TheCommerce (OneSell)", "2024.06 ~ 2024.12")
   #text(9pt, weight: "semibold")[Backend Developer]
   #linebreak()
-  #text(8.45pt, fill: soft)[Maintained and developed an integrated commerce management solution for sellers who manage products and orders across multiple shopping platforms.]
+  #text(8.45pt, fill: soft)[Developed and operated a service that enables sellers on multiple shopping platforms to manage product and order information in one place.]
 
 #v(0.38em)
 #project-block[
@@ -240,7 +239,7 @@
     #linebreak()
     MongoDB, Microservice Architecture
     #linebreak()
-    AWS (EC2, SQS, ECS, Lambda, VPC, CloudWatch …)
+    AWS (EC2, SQS, ECS, Lambda, CloudWatch)
   ])
   #v(0.08em)
   #meta("Version Control / CI/CD", [BitBucket, Jenkins])
@@ -250,15 +249,13 @@
 #section-title("PROJECTS & CONTRIBUTIONS")
 
 #subentry-header("Open-source Contribution · Spring Security", "")
-#bullet[Issue: #link("https://github.com/spring-projects/spring-security/issues/16615")[Replace Hardcoded 403 with HttpStatus.FORBIDDEN.value() \#16615] (Closed)]
-#bullet[PR: #link("https://github.com/spring-projects/spring-security/pull/16616")[Refactored Http403ForbiddenEntryPoint \#16616] (Merged)]
-#bullet[Found hardcoded HTTP status code 403 and the error message "Access Denied" in the existing code.]
-#bullet[Changed the implementation to use HttpStatus.FORBIDDEN.value() and HttpStatus.FORBIDDEN.getReasonPhrase(), reducing maintenance risk.]
-#bullet[Addressed maintainer feedback, including an update to the copyright year for 2025.]
+#bullet[Problem: Http403ForbiddenEntryPoint hardcoded HTTP status code 403 and the error message "Access Denied", making it inconsistent with other AuthenticationEntryPoint implementations. #link("https://github.com/spring-projects/spring-security/issues/16615")[Issue \#16615]]
+#bullet[Solution: Replaced the hardcoded values with HttpStatus.FORBIDDEN.value() and HttpStatus.FORBIDDEN.getReasonPhrase(). #link("https://github.com/spring-projects/spring-security/pull/16616")[PR \#16616] (Merged)]
+#bullet[Outcome: The maintainer accepted the proposal and closed Issue \#16615 as superseded by PR \#16616.]
 
 #subentry-header("Self-hosted Home Lab", "2026.11 ~ Present")
 #text(8.45pt, fill: soft)[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
 #bullet[Configured the system and services on a minimal Arch Linux installation.]
-#bullet[Deployed native services with systemd, configured them to run as an unprivileged user, and enabled automatic restarts on failure.]
-#bullet[Set up remote administration with Tailscale SSH and a Tailnet-only HTTPS reverse proxy with Tailscale Serve.]
-#bullet[Restricted direct exposure of application ports by binding them to loopback addresses.]
+#bullet[Registered SilverBullet as a systemd.service unit, configured non-root execution, and enabled automatic startup and restarts (Restart=on-failure).]
+#bullet[Set up remote administration with Tailscale SSH.]
+#bullet[Restricted direct port exposure with loopback binding and configured a Tailnet-only HTTPS reverse proxy with Tailscale Serve.]
