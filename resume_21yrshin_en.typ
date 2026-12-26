@@ -248,14 +248,26 @@
 
 #section-title("PROJECTS & CONTRIBUTIONS")
 
-#subentry-header("Open-source Contribution · Spring Security", "")
-#bullet[Problem: Http403ForbiddenEntryPoint hardcoded HTTP status code 403 and the error message "Access Denied", making it inconsistent with other AuthenticationEntryPoint implementations. #link("https://github.com/spring-projects/spring-security/issues/16615")[Issue \#16615]]
-#bullet[Solution: Replaced the hardcoded values with HttpStatus.FORBIDDEN.value() and HttpStatus.FORBIDDEN.getReasonPhrase(). #link("https://github.com/spring-projects/spring-security/pull/16616")[PR \#16616] (Merged)]
-#bullet[Outcome: The maintainer accepted the proposal and closed Issue \#16615 as superseded by PR \#16616.]
+#project-block[
+  #subentry-header("Spring Security · Open-source Contribution", "")
+  #v(0.08em)
+  #text(8.35pt)[
+    #text(fill: accent, weight: "semibold")[#link("https://github.com/spring-projects/spring-security/pull/16616")[#underline[PR \#16616 ↗]]]
+    #h(0.25em) · #text(weight: "semibold", fill: soft)[Merged]
+    #h(0.85em)
+    #text(fill: accent)[#link("https://github.com/spring-projects/spring-security/issues/16615")[#underline[Issue \#16615 ↗]]]
+  ]
+  #v(0.18em)
+  #bullet[Replaced hardcoded HTTP status and error message values in Http403ForbiddenEntryPoint with HttpStatus constants.]
+  #bullet[Improved consistency with other authentication entry points; merged after maintainer review.]
+]
 
-#subentry-header("Self-hosted Home Lab", "2026.11 ~ Present")
-#text(8.45pt, fill: soft)[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
-#bullet[Configured the system and services on a minimal Arch Linux installation.]
-#bullet[Registered SilverBullet as a systemd.service unit, configured non-root execution, and enabled automatic startup and restarts (Restart=on-failure).]
-#bullet[Set up remote administration with Tailscale SSH.]
-#bullet[Restricted direct port exposure with loopback binding and configured a Tailnet-only HTTPS reverse proxy with Tailscale Serve.]
+#v(0.65em)
+#project-block[
+  #subentry-header("Self-hosted Home Lab", "2026.11 ~ Present")
+  #text(8.45pt, fill: soft)[Built personal infrastructure to deepen Linux systems knowledge and service operations skills.]
+  #v(0.08em)
+  #bullet[Deployed SilverBullet as a systemd service on a minimal Arch Linux installation, with non-root execution, automatic startup, and restarts on failure.]
+  #bullet[Set up remote administration with Tailscale SSH.]
+  #bullet[Restricted direct port exposure with loopback binding and configured a Tailnet-only HTTPS reverse proxy with Tailscale Serve.]
+]

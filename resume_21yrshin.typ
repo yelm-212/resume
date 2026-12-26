@@ -246,14 +246,26 @@
 
 #section-title("PROJECTS & CONTRIBUTIONS")
 
-#subentry-header("Open-source Contribution · Spring Security", "")
-#bullet[문제: Http403ForbiddenEntryPoint가 http 상태 코드 403과 오류 메시지 "Access Denied"를 하드코딩해, 다른 AuthenticationEntryPoint 인터페이스 구현체와 일관성이 맞지 않음 #link("https://github.com/spring-projects/spring-security/issues/16615")[Issue #16615]]
-#bullet[해결방안: 하드코딩된 값을 HttpStatus.FORBIDDEN.value()와 HttpStatus.FORBIDDEN.getReasonPhrase()로 대체 #link("https://github.com/spring-projects/spring-security/pull/16616")[PR #16616] (Merged)]
-#bullet[성과: Maintainer가 제안을 받아들여 Issue #16615를 PR #16616으로 대체해 종료]
+#project-block[
+  #subentry-header("Spring Security · 오픈소스 기여", "")
+  #v(0.08em)
+  #text(8.35pt)[
+    #text(fill: accent, weight: "semibold")[#link("https://github.com/spring-projects/spring-security/pull/16616")[#underline[PR \#16616 ↗]]]
+    #h(0.25em) · #text(weight: "semibold", fill: soft)[Merged]
+    #h(0.85em)
+    #text(fill: accent)[#link("https://github.com/spring-projects/spring-security/issues/16615")[#underline[Issue \#16615 ↗]]]
+  ]
+  #v(0.18em)
+  #bullet[Http403ForbiddenEntryPoint의 하드코딩된 HTTP 상태 코드와 오류 메시지를 HttpStatus 상수 기반으로 변경]
+  #bullet[다른 인증 진입점 구현체와의 일관성을 개선하고, Maintainer 리뷰를 거쳐 병합]
+]
 
-#subentry-header("Self-hosted Home Lab ", "2026.11 ~")
-#text(8.45pt, fill: soft)[Linux 시스템에 대한 이해 및 서비스 운영 역량을 높이기 위한 개인 인프라 구축 프로젝트]
-#bullet[Arch Linux 최소 설치 환경 기반 시스템 및 서비스 구성]
-#bullet[SilverBullet을 systemd.service 유닛으로 등록하고, non-root 실행 및 자동 시작·재시작 정책(Restart=on-failure) 적용]
-#bullet[Tailscale SSH 기반 원격 관리 환경 구축]
-#bullet[Loopback 바인딩으로 포트 직접 노출을 제한하고, Tailscale Serve를 활용한 Tailnet 전용 HTTPS 리버스 프록시 구성]
+#v(0.65em)
+#project-block[
+  #subentry-header("Self-hosted Home Lab", "2026.11 ~")
+  #text(8.45pt, fill: soft)[Linux 시스템 이해와 서비스 운영 역량을 높이기 위한 개인 인프라 구축]
+  #v(0.08em)
+  #bullet[Arch Linux 최소 설치 환경에서 SilverBullet을 systemd 서비스로 배포하고, non-root 실행 및 자동 시작·재시작 정책 적용]
+  #bullet[Tailscale SSH 기반 원격 관리 환경 구축]
+  #bullet[Loopback 바인딩으로 포트 직접 노출을 제한하고, Tailscale Serve로 Tailnet 전용 HTTPS 리버스 프록시 구성]
+]
